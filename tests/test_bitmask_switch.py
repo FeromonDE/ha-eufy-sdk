@@ -53,7 +53,8 @@ class TestEufyBitmaskSwitch(IsolatedAsyncioTestCase):
 
     def test_raw_state_takes_precedence_over_decoded_state(self) -> None:
         """A usable direct value is not overwritten by an older decoded value."""
-        assert self._entity(VENDOR_AI_MASK, decoded=DECODED_AI_MASK)._mask() == VENDOR_AI_MASK
+        actual = self._entity(VENDOR_AI_MASK, decoded=DECODED_AI_MASK)._mask()
+        assert actual == VENDOR_AI_MASK
 
     async def test_decoded_ai_mask_recovers_unknown_switches(self) -> None:
         """Bridge diagnostics carry a null raw mask and usable SDK motion mask."""
