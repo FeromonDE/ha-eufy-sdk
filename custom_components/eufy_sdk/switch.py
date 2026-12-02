@@ -57,7 +57,7 @@ async def async_setup_entry(
                         coordinator,
                         sn,
                         spec,
-                        {"key": key, "bit": bit, "base": bf["base"]},
+                        {"key": key, "bit": bit},
                     )
                     for key, bit in bf["bits"].items()
                 )
@@ -155,29 +155,31 @@ class EufyBitmaskSwitch(EufySdkPropertyEntity, SwitchEntity):
         spec: dict[str, Any],
         bitdef: dict[str, Any],
     ) -> None:
-        """Bind to a single bit of the parent bitfield property ({key, bit, base})."""
+        """Bind to a single bit of the parent bitfield property ({key, bit})."""
         super().__init__(coordinator, sn, spec)
         self._bit: int = bitdef["bit"]
-        self._base: int = bitdef["base"]
         self._attr_unique_id = f"{sn}_{self._prop}_{self._bit}"
         self._attr_translation_key = bitdef["key"]
         self._attr_entity_category = EntityCategory.CONFIG
 
-    def _mask(self) -> int:
-        """
-        Return the current full bitmask value (falls back to the enable base).
+    @property
+    def prop_value(self) -> Any:
+        """Read the SDK-decoded AI mask when raw state has no value."""
+        value = super().prop_value
+        if value is not None or self._prop != "aiDetectType":
+            return value
+        decoded = self.device.get("decodedState") or {}
+        motion = decoded.get("motion") or {}
+        return motion.get(self._prop)
 
-        Refuses when the device reports the value in a shape that isn't a bitmask
-        (a JSON object on some families): writing a bare number back would replace
-        the fields that object carries.
-        """
-        v = self.prop_value
-        if v is None:
-            return self._base
-        mask = _as_mask(v)
+    def _mask(self) -> int:
+        """Require a known complete mask before changing any detection bit."""
+        value = self.prop_value
+        mask = _as_mask(value)
         if mask is None:
             msg = (
-                f"{self._prop} is reported as {v!r}, not a bitmask; not overwriting it"
+                f"{self._prop} has no valid current bitmask ({value!r}); "
+                "refusing to change detection settings"
             )
             raise HomeAssistantError(msg)
         return mask
@@ -198,9 +200,13 @@ class EufyBitmaskSwitch(EufySdkPropertyEntity, SwitchEntity):
 
 
 def _as_mask(value: Any) -> int | None:
-    """Return a reported bitmask as an int, or None for a value that isn't one."""
-    if isinstance(value, (int, float)):
+    """Accept only a nonnegative, integral detection mask."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value if value >= 0 else None
+    if isinstance(value, float) and value.is_integer() and value >= 0:
         return int(value)
-    if isinstance(value, str) and value.strip().lstrip("-").isdigit():
+    if isinstance(value, str) and value.strip().isdigit():
         return int(value)
     return None
