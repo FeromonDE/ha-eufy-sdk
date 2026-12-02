@@ -10,15 +10,18 @@ from homeassistant.exceptions import HomeAssistantError
 
 from custom_components.eufy_sdk.switch import EufyBitmaskSwitch
 
+VENDOR_AI_MASK = 0x8007
+DECODED_AI_MASK = 0x30003
+
 
 class TestEufyBitmaskSwitch(IsolatedAsyncioTestCase):
     """Preserve all known detection bits; never guess a missing mask."""
 
     def _entity(
         self,
-        value: int | float | str | dict[str, object] | None,
+        value: float | str | dict[str, object] | None,
         *,
-        decoded: int | float | str | dict[str, object] | None = None,
+        decoded: float | str | dict[str, object] | None = None,
         bit: int = 0x4,
     ) -> EufyBitmaskSwitch:
         entity = EufyBitmaskSwitch.__new__(EufyBitmaskSwitch)
@@ -50,12 +53,12 @@ class TestEufyBitmaskSwitch(IsolatedAsyncioTestCase):
 
     def test_raw_state_takes_precedence_over_decoded_state(self) -> None:
         """A usable direct value is not overwritten by an older decoded value."""
-        assert self._entity(0x8007, decoded=0x30003)._mask() == 0x8007
+        assert self._entity(VENDOR_AI_MASK, decoded=DECODED_AI_MASK)._mask() == VENDOR_AI_MASK
 
     async def test_decoded_ai_mask_recovers_unknown_switches(self) -> None:
         """Bridge diagnostics carry a null raw mask and usable SDK motion mask."""
         entity = self._entity(None, decoded=0x30003)
-        assert entity._mask() == 0x30003
+        assert entity._mask() == DECODED_AI_MASK
         assert entity.is_on is False
 
         await entity.async_turn_on()
@@ -76,7 +79,8 @@ class TestEufyBitmaskSwitch(IsolatedAsyncioTestCase):
         entity._assumed_value = None
         assert entity.is_on is False
 
-        entity.coordinator.data["camera"]["decodedState"]["motion"]["aiDetectType"] = 0x30007
+        motion = entity.coordinator.data["camera"]["decodedState"]["motion"]
+        motion["aiDetectType"] = 0x30007
         assert entity.is_on is True
 
     async def test_missing_mask_refuses_writes(self) -> None:
@@ -114,7 +118,7 @@ class TestEufyBitmaskSwitch(IsolatedAsyncioTestCase):
     async def test_a_numeric_string_is_the_mask_for_both_read_and_write(self) -> None:
         """Read and write agree on decimal masks returned as strings."""
         entity = self._entity("32775")
-        assert entity._mask() == 32775
+        assert entity._mask() == VENDOR_AI_MASK
         assert entity.is_on is True
         await entity.async_turn_off()
         entity.write.assert_awaited_once_with(0x8003)
