@@ -35,6 +35,12 @@
       },
       "open_lid": {
         "name": "Apri sportello"
+      },
+      "take_screenshot": {
+        "name": "Scatta screenshot"
+      },
+      "take_screenshot_view": {
+        "name": "Scatta screenshot (View {view})"
       }
     },
     "event": {
@@ -48,6 +54,12 @@
     "image": {
       "last_event": {
         "name": "Ultimo evento"
+      },
+      "last_screen": {
+        "name": "Ultima schermata"
+      },
+      "last_screen_view": {
+        "name": "Ultima schermata (View {view})"
       }
     },
     "select": {
@@ -60,7 +72,8 @@
           "default": "Predefinita",
           "auto": "Automatica",
           "stored": "Salvata",
-          "live": "Dal vivo"
+          "live": "Dal vivo",
+          "screen": "Ultima schermata (ultima immagine guardata)"
         }
       }
     },
@@ -144,7 +157,10 @@
         "title": "Opzioni del bridge eufy",
         "description": "Ogni quanto il bridge interroga il cloud eufy per conoscere lo stato dei dispositivi. Un intervallo breve dà dati più aggiornati ma aumenta il traffico verso il cloud, che comunque si aggiorna solo ogni pochi minuti.",
         "data": {
-          "poll_interval_minutes": "Intervallo di interrogazione del cloud (minuti)"
+          "poll_interval_minutes": "Intervallo di interrogazione del cloud (minuti)",
+          "name_for_custom1": "Nome personalizzato della modalità di sicurezza 1",
+          "name_for_custom2": "Nome personalizzato della modalità di sicurezza 2",
+          "name_for_custom3": "Nome personalizzato della modalità di sicurezza 3"
         }
       }
     }

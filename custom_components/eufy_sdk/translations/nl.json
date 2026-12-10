@@ -35,6 +35,12 @@
       },
       "open_lid": {
         "name": "Klep openen"
+      },
+      "take_screenshot": {
+        "name": "Screenshot maken"
+      },
+      "take_screenshot_view": {
+        "name": "Screenshot maken (View {view})"
       }
     },
     "event": {
@@ -48,6 +54,12 @@
     "image": {
       "last_event": {
         "name": "Laatste gebeurtenis"
+      },
+      "last_screen": {
+        "name": "Laatste beeld"
+      },
+      "last_screen_view": {
+        "name": "Laatste beeld (View {view})"
       }
     },
     "select": {
@@ -60,7 +72,8 @@
           "default": "Standaard",
           "auto": "Automatisch",
           "stored": "Opgeslagen",
-          "live": "Live"
+          "live": "Live",
+          "screen": "Laatste beeld (laatst bekeken beeld)"
         }
       }
     },
@@ -145,7 +158,10 @@
         "description": "Hoe vaak de bridge de eufy-cloud bevraagt voor de apparaatstatus. Lager is actueler maar geeft meer cloudverkeer; de cloud zelf werkt toch maar om de paar minuten bij.",
         "data": {
           "poll_interval_minutes": "Cloud-pollinterval (minuten)",
-          "soc_refresh_seconds": "Vernieuwingsinterval Solarbank SOC-limiet (seconden)"
+          "soc_refresh_seconds": "Vernieuwingsinterval Solarbank SOC-limiet (seconden)",
+          "name_for_custom1": "Aangepaste naam voor beveiligingsmodus Custom 1",
+          "name_for_custom2": "Aangepaste naam voor beveiligingsmodus Custom 2",
+          "name_for_custom3": "Aangepaste naam voor beveiligingsmodus Custom 3"
         },
         "data_description": {
           "soc_refresh_seconds": "Hoe vaak HA de laad-/ontlaadlimieten van een Solarbank opnieuw uitleest uit de cloud, zodat een wijziging via de app zichtbaar wordt op de schuifregelaars. Geldt alleen als je een Solarbank hebt."
