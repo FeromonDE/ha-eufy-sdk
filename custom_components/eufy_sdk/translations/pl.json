@@ -221,7 +221,10 @@
         "data": {
           "poll_interval_minutes": "Interwał odpytywania chmury (minuty)",
           "soc_refresh_seconds": "Odświeżanie limitów SOC Solarbanka (sekundy)",
-          "live_output_resolution": "Rozdzielczość obrazu na żywo"
+          "live_output_resolution": "Rozdzielczość obrazu na żywo",
+          "name_for_custom1": "Nazwa trybu ochrony Custom 1",
+          "name_for_custom2": "Nazwa trybu ochrony Custom 2",
+          "name_for_custom3": "Nazwa trybu ochrony Custom 3"
         },
         "data_description": {
           "soc_refresh_seconds": "Jak często HA ponownie odczytuje z chmury limity rozładowania/ładowania Solarbanka, aby zmiana wprowadzona w aplikacji była widoczna na suwakach. Dotyczy tylko posiadaczy Solarbanka.",

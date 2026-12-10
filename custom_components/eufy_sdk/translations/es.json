@@ -215,7 +215,10 @@
         "data": {
           "poll_interval_minutes": "Intervalo de consulta a la nube (minutos)",
           "soc_refresh_seconds": "Actualización de los límites de SOC del Solarbank (segundos)",
-          "live_output_resolution": "Resolución de salida del vídeo en directo"
+          "live_output_resolution": "Resolución de salida del vídeo en directo",
+          "name_for_custom1": "Nombre personalizado del modo de seguridad 1",
+          "name_for_custom2": "Nombre personalizado del modo de seguridad 2",
+          "name_for_custom3": "Nombre personalizado del modo de seguridad 3"
         },
         "data_description": {
           "soc_refresh_seconds": "Cada cuánto vuelve a leer HA desde la nube los límites de descarga/carga de un Solarbank, para que un cambio hecho en la app se refleje en los controles deslizantes. Solo se aplica si tienes un Solarbank.",
