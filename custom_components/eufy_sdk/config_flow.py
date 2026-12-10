@@ -18,6 +18,7 @@ from .api import (
 from .const import (
     CONF_GO2RTC_RTSP_PORT,
     CONF_HOST,
+    CONF_LIVE_OUTPUT_RESOLUTION,
     CONF_NAME_FOR_CUSTOM1,
     CONF_NAME_FOR_CUSTOM2,
     CONF_NAME_FOR_CUSTOM3,
@@ -25,6 +26,7 @@ from .const import (
     CONF_PORT,
     CONF_SOC_REFRESH,
     DEFAULT_GO2RTC_RTSP_PORT,
+    DEFAULT_LIVE_OUTPUT_RESOLUTION,
     DEFAULT_NAME_FOR_CUSTOM1,
     DEFAULT_NAME_FOR_CUSTOM2,
     DEFAULT_NAME_FOR_CUSTOM3,
@@ -473,6 +475,9 @@ class EufySdkOptionsFlow(config_entries.OptionsFlowWithReload):
         soc_current = self.config_entry.options.get(
             CONF_SOC_REFRESH, DEFAULT_SOC_REFRESH_SEC
         )
+        resolution = self.config_entry.options.get(
+            CONF_LIVE_OUTPUT_RESOLUTION, DEFAULT_LIVE_OUTPUT_RESOLUTION
+        )
         custom1_current = self.config_entry.options.get(
             CONF_NAME_FOR_CUSTOM1, DEFAULT_NAME_FOR_CUSTOM1
         )
@@ -486,6 +491,14 @@ class EufySdkOptionsFlow(config_entries.OptionsFlowWithReload):
             step_id="init",
             data_schema=vol.Schema(
                 {
+                    vol.Required(
+                        CONF_LIVE_OUTPUT_RESOLUTION, default=resolution
+                    ): selector.SelectSelector(
+                        selector.SelectSelectorConfig(
+                            options=["default", "1080p"],
+                            translation_key="live_output_resolution",
+                        )
+                    ),
                     vol.Required(
                         CONF_POLL_INTERVAL, default=current_poll_interval
                     ): selector.NumberSelector(
